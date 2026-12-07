@@ -1,0 +1,24 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Local data & generated experiment outputs at repo root (keep raw ADNI/AIBL data private!)
+/data/
+/artifacts/
+*.pt
+*.joblib
+*.csv
+!configs/*.csv
+
+# OS & IDE files
+.DS_Store
+.vscode/
+.idea/
+.env

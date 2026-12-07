@@ -1,0 +1,45 @@
+# Study & Model Configuration: MCI-to-AD Availability-Robust Survival + PET Triage
+study:
+  name: "amyloid_pet_triage_v5"
+  interval_months: 6
+  num_intervals: 6            # K = 6 intervals up to 36 months
+  visit_window_days: 90       # +/- 90-day visit matching window
+  landmark_months: 24         # 24-month calibration & DCA horizon
+  exclude_reverters: false    # Sensitivity analysis toggles this to true
+  exclude_cdrsb: false        # Sensitivity analysis removes CDR-SB (criterion-contamination check)
+  reduced_clinical: false     # Primary-care check: Age, Sex, Education, MMSE only
+
+cv:
+  n_splits: 5
+  n_repeats: 1
+  random_state: 42
+  val_fraction: 0.15          # Inner validation split from training fold
+
+model:
+  hidden_dim: 64
+  dropout: 0.15
+  fusion_mode: "poe"          # "poe" (precision-weighted) or "evidential" (ablation)
+  use_atrophy_rate: true
+  use_mri_image_embeddings: false
+
+training:
+  epochs: 40
+  batch_size: 64
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  lambda_consistency: 0.5
+  lambda_balance: 0.3
+  lambda_calibration: 1.0
+  min_subsets_per_step: 2     # Number of masked subsets sampled per batch for consistency
+  device: "cpu"
+
+pet_policy:
+  n_mc_samples: 200
+  default_threshold: 0.25     # Default 24-month conversion risk referral threshold
+  thresholds: [0.15, 0.20, 0.25, 0.30, 0.35]
+  pet_epochs: 30
+  pet_lr: 1.0e-3
+
+paths:
+  data_dir: "data"
+  artifacts_dir: "artifacts"
